@@ -39,7 +39,7 @@ button{font-weight:600;border-radius:999px;padding:14px;box-shadow:0 8px 28px #f
 </style>
 </head>
 <body>
-<header><h1 id="title"></h1><p id="info"></p></header>
+<header><h1 id="title" dir="auto"></h1><p id="info" dir="auto"></p></header>
 <div class="panel">
 <button id="start" type="button">اكتبي لي رسالة ✨</button>
 <form id="write" hidden>
@@ -54,22 +54,22 @@ button{font-weight:600;border-radius:999px;padding:14px;box-shadow:0 8px 28px #f
   <button>دخول</button>
 </form>
 </div>
-<div id="letter" hidden><div id="paper"><p id="text"></p><button id="close" type="button">سكّري الرسالة</button></div></div>
+<div id="letter" hidden><div id="paper"><p id="text"></p><button id="close" type="button">رجوع</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // عدّلي هذي الثلاثة
 const URL_ = "https://tipqpmsktocvvmddznqs.supabase.co";
 const KEY  = "sb_publishable_MYOed8iiw9-bMeypkGGJTg_87nYdYhK";
-const OWNER = "ميلو";
+const OWNER = "Melo";
 
 const demo = URL_.startsWith("PASTE");   // وضع التجربة قبل ربط Supabase
 const db = demo ? null : supabase.createClient(URL_, KEY);
 const $ = id => document.getElementById(id);
 const mine = location.hash === "#me";
-$("title").textContent = mine ? "سماي" : "سما " + OWNER;
+$("title").textContent = mine ? "My Sky" : OWNER + "’s Sky";
 const say = t => $("info").textContent = t;
-say(demo ? "وضع التجربة: الرسايل ما تنحفظ" : mine ? "المسي أي نجمة وتنفتح رسالتها" : "رسايلكم سرية");
+say(demo ? "وضع التجربة: الرسايل ما تنحفظ" : mine ? "المسي أي نجمة وتنفتح رسالتها" : "Before 2026 ends and a new year begins, leave me a note ✨");
 
 // المشهد ثلاثي الأبعاد
 const scene = new THREE.Scene();
